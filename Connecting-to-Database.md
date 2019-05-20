@@ -1,0 +1,7 @@
+This module stores the Election models by using a MySQL database.
+In the code the database is assumed that the database is named "ElectionManagerDb" with the user "ElectionManager" and the password "12345". you can change it for your own settings. the electionManagerDb is provided for you [here](https://hub.docker.com/r/ardalanfp/election_manager_db) in docker hub. you can use its docker image.
+
+This module tries to connect to the database across network meaning you should provide this module with the corresponding IP and PORT. When use in a micro-service architecture The IP should be replaced with an URL and be resolved by the Deployment tool. Alternatively it can uses IP of a gateway which has a static IP and establishes the connection with the database.
+In this code the module tries to connect to electionManagerDb:3306 . If you need to change the address which you don't for this project, you could change it by editing the application.properties file in this project and rebuild it.
+
+In this file you can change the name of used database,database user and password in this file. Lastly it is worth mentioning that by changing the '''spring.jpa.hibernate.ddl-auto''' field in ```application.properties``` you can set how this module behaves when connecting to database. the value ```create``` means it will drop databases and start fresh which is not useful when working in micro-service architecture. You can set it to ```update``` so it wont create tables from new and your data wont be lost.
